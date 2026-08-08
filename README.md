@@ -235,6 +235,17 @@ spring:
 
 ## Troubleshooting
 
+### NOTE: IDE Autowiring Warning
+
+You may see a compile-time warning in your IDE:
+```
+Could not autowire. No beans of 'StockTradingServiceBlockingStub' type found.
+```
+
+**This is a false positive warning and can be safely ignored.**
+
+**Reason**: The IDE performs static analysis and cannot detect that Spring's `@ImportGrpcClients` annotation dynamically creates the `StockTradingServiceBlockingStub` bean at runtime based on the configuration in `application.yaml`. The bean is created by Spring's gRPC client auto-configuration when the application starts, not at compile time. The application will run successfully despite this IDE warning.
+
 ### Connection Refused
 
 If you see `UNAVAILABLE: Connection refused`:
